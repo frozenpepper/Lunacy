@@ -1,21 +1,23 @@
 # Codex Luna subagent compatibility
 
-Read this file **only** when Codex cannot natively spawn the intended `gpt-5.6-luna` worker at Lunacy's selected `xhigh` or `max` reasoning effort.
+Read this file **only** when Codex cannot natively spawn the intended `gpt-5.6-luna` worker at Lunacy's selected `xhigh` reasoning effort.
 
 This is a narrow compatibility override for the known catalog mismatch where Luna is otherwise valid but advertises `multi_agent_version = "v1"` while Sol and Terra use `v2`. It changes Luna's multi-agent eligibility metadata only.
 
+This procedure belongs only to Lunacy's selected direct `luna` route. It does not apply to `sol-high`, does not change the selected worker route, and does not alter the private managed runtime's separately attested Sol `codex exec` policy. A failed `sol-high` selection blocks; it never enters this procedure.
+
 ## First: prove the override is needed
 
-Attempt the intended real Luna worker first at the effort selected by Lunacy (`xhigh` normally, `max` when justified). If native spawning works, do nothing here.
+Attempt the intended real Luna/xhigh worker first. If native spawning works, do nothing here.
 
-Do not apply this procedure when the catalog shape or failure is materially different. Do not downgrade to another worker model or below `xhigh`.
+Do not apply this procedure when the catalog shape or failure is materially different. Retry only the unchanged selected Luna model/effort after the required restart; do not downgrade or substitute another worker route.
 
 ## Invariants
 
 - Preserve the current Codex catalog snapshot as-is except for Luna's `multi_agent_version`.
 - Change **only** Luna from `"v1"` to `"v2"`.
 - Do not change Luna's slug, model identifier, tool mode, context metadata, reasoning levels, or any other property.
-- Luna must retain both `xhigh` and `max` reasoning support from the source snapshot.
+- Do not change Luna's reasoning-level catalog metadata; preserve every level from the source snapshot even though Lunacy routes Luna only at `xhigh`.
 - **Do not add `ultra` to Luna.**
 - Do not change the user's primary `model` or primary `model_reasoning_effort`.
 - Use an absolute path in `model_catalog_json`; TOML does not expand `~` or `$HOME` inside a quoted value.
@@ -71,7 +73,7 @@ Perform all of these checks:
 4. From a **fresh Codex process/catalog load**, inspect the current rows for exactly Sol, Terra, and Luna and verify the compatibility assumptions:
    - Sol: multi-agent version `v2`.
    - Terra: multi-agent version `v2`.
-   - Luna: multi-agent version `v2`; reasoning includes both `xhigh` and `max` exactly as in the source snapshot.
+   - Luna: multi-agent version `v2`; reasoning levels remain exactly as in the source snapshot and include Lunacy's required `xhigh`.
    - Luna does **not** gain `ultra` from this override.
 5. Reconfirm that no catalog property other than Luna's multi-agent version changed from the source snapshot.
 
@@ -93,7 +95,7 @@ In the new task, bind back to the same Lunacy run and retry the intended real wo
 
 ```text
 model: gpt-5.6-luna
-reasoning_effort: xhigh | max
+reasoning_effort: xhigh
 fork_turns: "none"   # when exposed by the current spawn API
 ```
 

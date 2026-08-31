@@ -15,15 +15,21 @@ Prefer modifying, reusing, deleting, or extending sound existing mechanisms over
 - Use OOP/polymorphism for real current variation behind stable contracts; prefer composition unless inheritance expresses genuine substitutability.
 - Do not force OOP where a simpler functional/data-oriented design is clearer.
 - Do not redesign healthy architecture merely because another design is theoretically cleaner.
-- Make each step the largest coherent Luna-owned unit; make each phase earn a real integration/gate boundary.
+- Make each step the largest coherent worker-owned unit; make each phase earn a real integration/gate boundary.
 
-## Luna effort routing
+## Worker route and effort selection
 
-Plan Luna work assuming **`xhigh` by default**. Reserve **`max`** for steps where extra exploration/verification has a concrete expected payoff: unresolved high-blast-radius architecture, subtle integrity/security/concurrency/replay/finality invariants, genuinely difficult cross-cutting interaction reasoning, recovery from an `xhigh` attempt that failed on the same hard reasoning boundary, a critical named adversarial risk, or explicit user/project authority.
+Plan work with the closed route table in `SKILL.md`. Route omission preserves the Luna default (`gpt-5.6-luna` + `xhigh`); `sol-high` is an explicit choice of exactly `gpt-5.6-sol` + `high`. Do not plan another Luna effort, an open model/effort cross-product, or a fallback route.
 
-Do not mark a step `max` merely because it is large, touches many files, is an adversary/scout, or because higher effort sounds safer. Read-only surveys/scouts, bounded implementation, migrations after the design decision, focused repairs, tests, and documentation normally stay `xhigh`.
+Keep Luna on `xhigh` for read-only surveys/scouts, bounded implementation, migrations after the design decision, focused repairs, tests, documentation, and other repository execution. Do not create a Luna `max` intermediate tier. A named consequential judgment boundary, including one left unresolved by a materially failed Luna/xhigh attempt, requires a fresh authorized `sol-high` attempt rather than an effort switch inside the Luna route.
 
-The orchestrator may choose effort at spawn time; no permanent effort column is required unless the project itself benefits from recording it. If `max` is selected for an otherwise ordinary-looking step, a one-line rationale in the handoff is enough—do not create an effort bureaucracy.
+The orchestrator resolves the route before spawn and passes the exact model and effort explicitly. Before each `sol-high` launch it records the canonical phase/step/attempt binding required by `SKILL.md`; resume must preserve it or block. No permanent route/effort column is required unless the project benefits from one.
+
+## Default role policy
+
+Use this simple flow when assigning work: **parent judgment/gate → Luna/xhigh repository execution/self-verification → optional Sol/high bounded judgment → Luna implementation of decisions → parent acceptance**. Route repository-heavy implementation, tests, ordinary repairs, documentation, read-only scouts, and ordinary adversarial reviews to Luna/xhigh by default. Sol/high is opt-in only for bounded consequential judgment—an architecture/contract choice, conflicting-evidence adjudication, or a narrow named acceptance question. Sol/high is not an automatic independent verifier or a generic escalation tier; independent verification is conditional on a named risk, not automatic. When Sol advice changes code, implementation returns to Luna unless the user or project explicitly assigns Sol implementation; the parent owns acceptance.
+
+Host parent selection: GPT-5.6 Sol at `high` is the preferred parent/orchestrator when the host lets the user select it, because the parent owns consequential judgment. A current allowed non-Sol parent remains valid; never spawn a shadow/duplicate parent to simulate the preference. This host-level preference is separate from the explicit worker `sol-high` route and its attempt binding, and it does not create a Sol attempt binding.
 
 ## Multi-run boundary
 
@@ -66,11 +72,11 @@ Do not assign the same expensive/global matrix to implementer, adversary, scout,
 
 ## Decision surfaces
 
-When a planned step may uncover a genuine architecture/authority ambiguity, let Luna investigate it, but keep the parent decision surface small.
+When a planned step may uncover a genuine architecture/authority ambiguity, let the routed worker investigate it, but keep the parent decision surface small.
 
 A `DECISION_REQUIRED` handoff should be one concise decision brief (≤30 lines / ~4 KB) plus exact evidence pointers. Larger surveys/logs remain worker evidence. Related contradictions from one bounded investigation should be consolidated before parent adjudication rather than producing serial amendments/messages.
 
-Do not plan for parent repository archaeology. If a decision would require broad discovery, assign a Luna scout to compress it first.
+Do not plan for parent repository archaeology. If a decision would require broad discovery, assign a routed-worker scout to compress it first.
 
 ## Gate-scout selection
 
@@ -98,7 +104,7 @@ Before approving the plan, ask:
 7. Is verification owned once per layer while still satisfying every authoritative acceptance requirement?
 8. Does each planned scout/adversary/decision artifact actually earn its cost?
 9. Is this run safely independent of other ACTIVE run ownership?
-10. Is each `max` Luna call justified by a concrete reasoning-risk trigger rather than task size/role alone?
+10. Is each explicit route valid and durable, with Luna fixed at `xhigh` and every `sol-high` attempt bound to a named consequential judgment boundary?
 
 If #6 is yes, choose the simpler design.
 
